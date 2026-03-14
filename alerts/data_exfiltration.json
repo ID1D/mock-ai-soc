@@ -1,0 +1,62 @@
+[
+  {
+    "alert_id": "EXF-001",
+    "type": "data_exfiltration",
+    "severity": "critical",
+    "timestamp": "2026-03-14T22:14:00Z",
+    "summary": "Large-scale data exfiltration via HTTPS to external cloud storage - 47 GB transferred",
+    "affected": {
+      "user": "dave@company.com",
+      "device": "LAPTOP-DAVE-07"
+    },
+    "indicators": {
+      "destination_ip": "52.18.144.201",
+      "destination_domain": "upload.mega.nz",
+      "protocol": "HTTPS",
+      "data_volume_gb": 47.3,
+      "file_types": [".pdf", ".xlsx", ".docx", ".zip"],
+      "duration_minutes": 38,
+      "source_shares": ["\\\\SRV-FILE-01\\Finance", "\\\\SRV-FILE-01\\HR"]
+    }
+  },
+  {
+    "alert_id": "EXF-002",
+    "type": "data_exfiltration",
+    "severity": "high",
+    "timestamp": "2026-03-14T18:45:00Z",
+    "summary": "DNS tunneling suspected - 8 GB of encoded data exfiltrated via DNS queries",
+    "affected": {
+      "user": "svc-etl@company.com",
+      "device": "SRV-ETL-02"
+    },
+    "indicators": {
+      "destination_ip": "185.220.70.33",
+      "destination_domain": "*.data-pipe.xyz",
+      "protocol": "DNS",
+      "data_volume_gb": 8.1,
+      "file_types": ["unknown (encoded)"],
+      "duration_minutes": 210,
+      "source_shares": ["\\\\SRV-DB-PRIMARY\\exports"]
+    }
+  },
+  {
+    "alert_id": "EXF-003",
+    "type": "data_exfiltration",
+    "severity": "medium",
+    "timestamp": "2026-03-14T16:30:00Z",
+    "summary": "Employee syncing sensitive customer data to personal OneDrive account before resignation",
+    "affected": {
+      "user": "eve@company.com",
+      "device": "LAPTOP-EVE-05"
+    },
+    "indicators": {
+      "destination_ip": "13.107.42.12",
+      "destination_domain": "onedrive.live.com (personal)",
+      "protocol": "HTTPS",
+      "data_volume_gb": 2.4,
+      "file_types": [".csv", ".xlsx", ".accdb"],
+      "duration_minutes": 95,
+      "source_shares": ["C:\\Users\\eve\\Documents\\CustomerDB"]
+    }
+  }
+]

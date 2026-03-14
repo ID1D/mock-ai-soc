@@ -1,0 +1,62 @@
+[
+  {
+    "alert_id": "BRU-001",
+    "type": "brute_force",
+    "severity": "high",
+    "timestamp": "2026-03-14T06:05:00Z",
+    "summary": "Credential stuffing attack against Azure AD - 4,200 failed logins from single IP in 10 minutes",
+    "affected": {
+      "user": "multiple (tenant-wide)",
+      "device": "Azure AD / M365"
+    },
+    "indicators": {
+      "source_ip": "194.165.16.71",
+      "source_country": "RU",
+      "failed_attempts": 4200,
+      "timeframe_minutes": 10,
+      "targeted_accounts": 312,
+      "successful_logins": 2,
+      "attack_type": "Credential Stuffing"
+    }
+  },
+  {
+    "alert_id": "BRU-002",
+    "type": "brute_force",
+    "severity": "medium",
+    "timestamp": "2026-03-14T13:30:00Z",
+    "summary": "SSH brute force against VPN gateway - slow password spray from distributed IPs",
+    "affected": {
+      "user": "admin accounts",
+      "device": "VPN-GW-01"
+    },
+    "indicators": {
+      "source_ip": "distributed (47 IPs)",
+      "source_country": "multiple",
+      "failed_attempts": 890,
+      "timeframe_minutes": 120,
+      "targeted_accounts": 18,
+      "successful_logins": 0,
+      "attack_type": "Password Spray"
+    }
+  },
+  {
+    "alert_id": "BRU-003",
+    "type": "brute_force",
+    "severity": "critical",
+    "timestamp": "2026-03-14T07:58:00Z",
+    "summary": "Targeted brute force on CEO account - 1,800 attempts with successful compromise confirmed",
+    "affected": {
+      "user": "ceo@company.com",
+      "device": "M365 / SharePoint"
+    },
+    "indicators": {
+      "source_ip": "45.142.212.100",
+      "source_country": "CN",
+      "failed_attempts": 1800,
+      "timeframe_minutes": 25,
+      "targeted_accounts": 1,
+      "successful_logins": 1,
+      "attack_type": "Dictionary Attack"
+    }
+  }
+]

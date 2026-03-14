@@ -1,0 +1,59 @@
+[
+  {
+    "alert_id": "LAT-001",
+    "type": "lateral_movement",
+    "severity": "high",
+    "timestamp": "2026-03-14T01:17:00Z",
+    "summary": "Pass-the-hash attack detected - attacker moving from compromised workstation to domain controller",
+    "affected": {
+      "user": "charlie@company.com",
+      "device": "WORKSTATION-CHR-04"
+    },
+    "indicators": {
+      "source_ip": "10.10.5.44",
+      "destination_ip": "10.0.0.5",
+      "destination_host": "DC-PRIMARY-01",
+      "technique": "Pass-the-Hash (T1550.002)",
+      "tool": "Mimikatz",
+      "lateral_hops": 1
+    }
+  },
+  {
+    "alert_id": "LAT-002",
+    "type": "lateral_movement",
+    "severity": "critical",
+    "timestamp": "2026-03-14T01:45:00Z",
+    "summary": "Attacker pivoting across multiple internal subnets using stolen service account credentials",
+    "affected": {
+      "user": "svc-monitoring@company.com",
+      "device": "SRV-APP-03"
+    },
+    "indicators": {
+      "source_ip": "10.10.5.44",
+      "destination_ip": "10.20.1.12",
+      "destination_host": "SRV-DB-PRIMARY",
+      "technique": "Remote Services - SMB (T1021.002)",
+      "tool": "PsExec",
+      "lateral_hops": 3
+    }
+  },
+  {
+    "alert_id": "LAT-003",
+    "type": "lateral_movement",
+    "severity": "medium",
+    "timestamp": "2026-03-14T10:22:00Z",
+    "summary": "Unusual RDP connections from dev workstation to production servers outside business hours",
+    "affected": {
+      "user": "dev02@company.com",
+      "device": "LAPTOP-DEV-02"
+    },
+    "indicators": {
+      "source_ip": "10.30.2.88",
+      "destination_ip": "10.0.1.20",
+      "destination_host": "SRV-PROD-WEB01",
+      "technique": "Remote Desktop Protocol (T1021.001)",
+      "tool": "mstsc.exe",
+      "lateral_hops": 1
+    }
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "alert_id": "PHI-001",
+    "type": "phishing",
+    "severity": "high",
+    "timestamp": "2026-03-14T09:15:00Z",
+    "summary": "User clicked phishing link in suspicious email impersonating Microsoft",
+    "affected": {
+      "user": "alice@company.com",
+      "device": "LAPTOP-ALICE-01"
+    },
+    "indicators": {
+      "sender": "support@micros0ft-verify.com",
+      "subject": "Your account will be suspended - immediate action required",
+      "url": "http://login-verify.xyz/microsoft/oauth",
+      "attachment": null
+    }
+  },
+  {
+    "alert_id": "PHI-002",
+    "type": "phishing",
+    "severity": "critical",
+    "timestamp": "2026-03-14T11:42:00Z",
+    "summary": "CFO targeted by spear-phishing with malicious attachment - credential harvest suspected",
+    "affected": {
+      "user": "cfo@company.com",
+      "device": "LAPTOP-CFO-01"
+    },
+    "indicators": {
+      "sender": "ceo-alerts@c0mpany-finance.com",
+      "subject": "Urgent: Q1 wire transfer approval",
+      "url": "http://docs-share.biz/invoice.php",
+      "attachment": "Q1_Invoice_URGENT.xlsm"
+    }
+  },
+  {
+    "alert_id": "PHI-003",
+    "type": "phishing",
+    "severity": "medium",
+    "timestamp": "2026-03-14T14:05:00Z",
+    "summary": "Mass phishing campaign detected targeting HR department via DocuSign lure",
+    "affected": {
+      "user": "hr-team@company.com",
+      "device": "LAPTOP-HR-03"
+    },
+    "indicators": {
+      "sender": "noreply@docu-sign-secure.net",
+      "subject": "Please sign your updated benefits document",
+      "url": "http://docu-sign-secure.net/sign?ref=hr2026",
+      "attachment": null
+    }
+  }
+]

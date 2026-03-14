@@ -1,0 +1,59 @@
+[
+  {
+    "alert_id": "RAN-001",
+    "type": "ransomware",
+    "severity": "critical",
+    "timestamp": "2026-03-14T02:33:00Z",
+    "summary": "LockBit ransomware variant detected - rapid file encryption in progress on endpoint",
+    "affected": {
+      "user": "bob@company.com",
+      "device": "WORKSTATION-BOB-02"
+    },
+    "indicators": {
+      "malware_family": "LockBit 3.0",
+      "encrypted_extensions": [".lockbit", ".README"],
+      "files_encrypted": 2847,
+      "attachment": "Invoice_March2026.pdf.exe",
+      "c2_ip": "185.220.101.47",
+      "ransom_note": "LOCKBIT-README.txt"
+    }
+  },
+  {
+    "alert_id": "RAN-002",
+    "type": "ransomware",
+    "severity": "critical",
+    "timestamp": "2026-03-14T03:01:00Z",
+    "summary": "Ransomware lateral spread detected - encryption activity on two additional servers",
+    "affected": {
+      "user": "svc-backup@company.com",
+      "device": "SRV-FILE-01"
+    },
+    "indicators": {
+      "malware_family": "LockBit 3.0",
+      "encrypted_extensions": [".lockbit"],
+      "files_encrypted": 18502,
+      "attachment": null,
+      "c2_ip": "185.220.101.47",
+      "ransom_note": "LOCKBIT-README.txt"
+    }
+  },
+  {
+    "alert_id": "RAN-003",
+    "type": "ransomware",
+    "severity": "high",
+    "timestamp": "2026-03-14T08:10:00Z",
+    "summary": "Suspected ransomware dropper executed via macro-enabled document attachment",
+    "affected": {
+      "user": "sales01@company.com",
+      "device": "LAPTOP-SALES-01"
+    },
+    "indicators": {
+      "malware_family": "Unknown (sandbox pending)",
+      "encrypted_extensions": [],
+      "files_encrypted": 0,
+      "attachment": "PO_Request_2026.docm",
+      "c2_ip": "91.108.56.22",
+      "ransom_note": null
+    }
+  }
+]
