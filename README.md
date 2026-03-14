@@ -32,7 +32,8 @@ and score them against the ARMM benchmark.
 
 ```bash
 # Clone and enter the project
-cd C:\I-DID-LAB\mock-ai-soc
+git clone https://github.com/ID1D/mock-ai-soc.git
+cd mock-ai-soc
 
 # Run a simulation with the Advanced SOC profile against all alert types
 python cli.py simulate --profile profiles/advanced_soc.json --alerts alerts/ --verbose
