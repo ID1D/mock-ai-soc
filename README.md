@@ -131,8 +131,13 @@ See `CONTEXT.md` for detailed extension instructions.
 
 ## Credits
 
-This project is built around the **ARMM Framework** (AI Response Maturity Model),
-developed by:
+**Project built by:**
+
+| Author | GitHub |
+|--------|--------|
+| Diego Andrade | [@ID1D](https://github.com/ID1D) |
+
+**ARMM Framework** (AI Response Maturity Model) **created by:**
 
 - **Andrei Cotaie**
 - **Cristian Miron**
