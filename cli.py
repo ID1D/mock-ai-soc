@@ -20,7 +20,7 @@ from pathlib import Path
 # Allow running from any working directory
 sys.path.insert(0, str(Path(__file__).parent))
 
-from soc.agent import SOCAgent, ProfileError, AlertError, LEVEL_STATUS
+from soc.agent import SOCAgent, ProfileError, AlertError, LEVEL_STATUS, _sanitize
 from soc.exporter import ARMMExporter, DOMAIN_ORDER
 from soc.playbooks import ALERT_DESCRIPTIONS, SEVERITY_COLORS
 
@@ -135,7 +135,7 @@ def cmd_simulate(args: argparse.Namespace) -> int:
         try:
             report = agent.process_alert(alert)
         except AlertError as exc:
-            alert_id = alert.get("alert_id", "UNKNOWN")
+            alert_id = _sanitize(str(alert.get("alert_id", "UNKNOWN")))
             print(f"\n  [SKIP] {alert_id} - {exc}")
             errors.append(str(exc))
             continue

@@ -137,6 +137,11 @@ class SOCAgent:
         if missing:
             raise AlertError(f"Alert is missing required fields: {missing}")
 
+        # Validate required fields are strings before any use
+        for field in ("alert_id", "type", "severity", "summary"):
+            if not isinstance(alert[field], str):
+                raise AlertError(f"Alert field '{field}' must be a string.")
+
         alert_type = alert["type"]
         if alert_type not in PLAYBOOKS:
             raise AlertError(
@@ -171,10 +176,10 @@ class SOCAgent:
             total_time += r["response_time_s"]
 
         return {
-            "alert_id":             alert["alert_id"],
-            "alert_type":           alert_type,
-            "severity":             alert["severity"],
-            "summary":              alert["summary"],
+            "alert_id":             _sanitize(alert["alert_id"]),
+            "alert_type":           _sanitize(alert_type),
+            "severity":             _sanitize(alert["severity"]),
+            "summary":              _sanitize(alert["summary"]),
             "profile_name":         self._profile_name,
             "total_actions":        len(action_results),
             "automated":            counts["automated"],
