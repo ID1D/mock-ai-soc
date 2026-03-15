@@ -25,14 +25,13 @@ _ARMM_PATH = _HERE.parent / "armm-toolkit"
 
 def _load_alerts(args: argparse.Namespace) -> list:
     """Load alerts from --alert or --alerts argument."""
-    import json as _json
 
     def _read(path: Path) -> list:
         if not path.exists():
             print(f"[ERROR] File not found: {path}")
             sys.exit(1)
         with open(path, "r", encoding="utf-8") as f:
-            data = _json.load(f)
+            data = json.load(f)
         if not isinstance(data, list):
             print(f"[ERROR] Alert file must be a JSON array: {path}")
             sys.exit(1)

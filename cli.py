@@ -20,8 +20,8 @@ from pathlib import Path
 # Allow running from any working directory
 sys.path.insert(0, str(Path(__file__).parent))
 
-from soc.agent import SOCAgent, ProfileError, AlertError
-from soc.exporter import ARMMExporter
+from soc.agent import SOCAgent, ProfileError, AlertError, LEVEL_STATUS
+from soc.exporter import ARMMExporter, DOMAIN_ORDER
 from soc.playbooks import ALERT_DESCRIPTIONS, SEVERITY_COLORS
 
 
@@ -223,17 +223,9 @@ def cmd_profile_info(args: argparse.Namespace) -> int:
     print(f"  {agent.description}")
     print(_divider("-"))
 
-    level_labels = {
-        "2":  "AUTOMATED     (Level 2)",
-        "1A": "APPROVED      (Level 1A)",
-        "1G": "GUIDED        (Level 1G)",
-        "1C": "COLLABORATIVE (Level 1C)",
-        "0":  "NOT AVAILABLE (Level 0)",
-    }
+    level_labels = {k: f"{v.replace('_', ' '):<13} (Level {k})" for k, v in LEVEL_STATUS.items()}
 
-    domain_order = ["identity", "network", "endpoint", "cloud", "saas"]
-
-    for domain in domain_order:
+    for domain in DOMAIN_ORDER:
         domain_caps = caps.get(domain, {})
         if not domain_caps:
             continue
@@ -252,7 +244,7 @@ def cmd_profile_info(args: argparse.Namespace) -> int:
     print(f"  {'-'*12} {'-'*6} {'-'*6} {'-'*6} {'-'*6} {'-'*6} {'-'*6}")
 
     grand = {"2": 0, "1A": 0, "1G": 0, "1C": 0, "0": 0}
-    for domain in domain_order:
+    for domain in DOMAIN_ORDER:
         domain_caps = caps.get(domain, {})
         if not domain_caps:
             continue

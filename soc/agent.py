@@ -163,13 +163,7 @@ class SOCAgent:
         }
         total_time = 0.0
 
-        status_to_key = {
-            "AUTOMATED":     "automated",
-            "APPROVED":      "approved",
-            "GUIDED":        "guided",
-            "COLLABORATIVE": "collaborative",
-            "NOT_AVAILABLE": "not_available",
-        }
+        status_to_key = {v: v.lower() for v in LEVEL_STATUS.values()}
 
         for r in action_results:
             key = status_to_key.get(r["status"], "not_available")
